@@ -16,7 +16,12 @@
     {
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = [ pkgs.zola ];
+          packages = [
+            pkgs.zola
+          ]
+          ++ pkgs.lib.optional pkgs.stdenv.hostPlatform.isDarwin (
+            pkgs.runCommand "bsd-sed" { } "mkdir -p $out/bin; ln -s /usr/bin/sed $out/bin/sed"
+          );
         };
       });
     };
